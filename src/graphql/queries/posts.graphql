@@ -1,0 +1,75 @@
+# Post queries for demonstration
+query GetPosts($limit: Int, $offset: Int, $search: String) {
+  posts(limit: $limit, offset: $offset, search: $search) {
+    data {
+      id
+      title
+      content
+      published
+      author {
+        id
+        name
+        email
+      }
+      createdAt
+      updatedAt
+    }
+    total
+    hasMore
+  }
+}
+
+query GetPost($id: ID!) {
+  post(id: $id) {
+    id
+    title
+    content
+    published
+    author {
+      id
+      name
+      email
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+mutation CreatePost($input: CreatePostInput!) {
+  createPost(input: $input) {
+    id
+    title
+    content
+    published
+    author {
+      id
+      name
+      email
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+mutation UpdatePost($id: ID!, $input: UpdatePostInput!) {
+  updatePost(id: $id, input: $input) {
+    id
+    title
+    content
+    published
+    author {
+      id
+      name
+      email
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+mutation DeletePost($id: ID!) {
+  deletePost(id: $id) {
+    success
+    message
+  }
+}
